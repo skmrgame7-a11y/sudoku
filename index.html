@@ -1,5 +1,88 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f8fa"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="./icon.png?v=0.3"><meta name="description" content="自分のペースで楽しむ数独。3段階の難易度、メモ、2種類の入力方式。広告・タイマーなし。"><link rel="icon" href="./icon.png?v=0.3"><title>数独</title><style>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f8fa"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="./icon.png?v=0.3.1"><meta name="description" content="自分のペースで楽しむ数独。3段階の難易度、メモ、2種類の入力方式。広告・タイマーなし。"><link rel="icon" href="./icon.png?v=0.3.1"><title>数独</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f7f8fa;color:#263342;font-family:system-ui,sans-serif;touch-action:manipulation}main{max-width:480px;margin:auto;padding: max(14px,env(safe-area-inset-top)) 12px 24px}header,.tools,.nums,.choices,.actions{display:flex;gap:8px;align-items:center}header{justify-content:space-between}h1{font-size:24px;margin:10px 0}button{font:inherit;color:inherit;border:0;border-radius:9px;background:#e7ebf0;padding:12px 8px;cursor:pointer;touch-action:manipulation}button:disabled{opacity:.4}button.on,.primary{background:#2866a4;color:white}#board{display:grid;grid-template-columns:repeat(9,1fr);border:2px solid #344354;background:white;margin:12px 0 18px} .cell{padding:0;aspect-ratio:1;border-radius:0;border-right:1px solid #c8cfd7;border-bottom:1px solid #c8cfd7;background:white;font-size:clamp(18px,6vw,29px);display:grid;place-items:center;color:#2866a4;min-width:0}.given{color:#263342;font-weight:650}.peer{background:#edf2f7}.same{background:#d5e6f7}.selected{background:#a9ccef}.notes{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);width:100%;height:100%;font-size:clamp(9px,2.8vw,13px);line-height:1;align-items:center;color:#536477}.notes span{display:grid;place-items:center}.notes .muted{color:#c0c7ce}.tools button,.nums button,.choices button,.actions button{flex:1}.nums{gap:4px;margin-top:14px}.nums button{font-size:23px;padding:13px 0;color:#2866a4}.nums button.on{color:white}.tools button{font-size:14px}dialog{width:min(92vw,400px);border:0;border-radius:16px;padding:22px;color:inherit;box-shadow:0 10px 50px #0003}dialog::backdrop{background:#18243277}dialog h2{margin:0 0 20px;font-size:21px}dialog h3{font-size:14px;margin:20px 0 8px}.actions{margin-top:24px}#status{font-size:14px;color:#627184;min-height:22px}#level{font-size:14px;color:#627184}button:focus-visible{outline:2px solid #2866a4;outline-offset:-2px}
 
 .headerbuttons,.settinghead{display:flex;align-items:center;gap:8px}.settinghead{justify-content:space-between}.settinghead h2{margin:0}.settinghead button{padding:4px 12px;font-size:22px}#settingsShade{position:fixed;inset:0;background:#18243277;z-index:10}#settingsDialog{position:fixed;z-index:11;inset:0;margin:auto;max-height:calc(100dvh - 100px);overflow:auto}#settings[aria-expanded=true]{position:relative;z-index:12;background:#2866a4;color:white}.selected .notes .muted{color:#63788e}#demo{text-align:center;font-size:12px;margin-top:8px}#demo svg{display:block;margin:auto;height:112px}#board{position:relative}.shine{position:absolute;pointer-events:none;overflow:hidden;z-index:2}.shine:after{content:"";position:absolute;inset:-100%;background:linear-gradient(115deg,transparent 30%,#dceaf51a 38%,#e0edf866 45%,#fffdf2aa 50%,#e0edf866 55%,#dceaf51a 62%,transparent 70%);animation:sweep 1.5s ease-in-out both}@keyframes sweep{0%{transform:translate(-70%,-40%);opacity:0}15%,85%{opacity:1}100%{transform:translate(70%,40%);opacity:0}}@media(prefers-reduced-motion:reduce){.shine:after{animation:none;opacity:0}}
-#appVersion{text-align:center;font-size:11px;color:#627184;margin:12px 0 0}</style><main><header><h1>数独</h1><div class="headerbuttons"><button id="new">新規ゲーム</button><button id="settings" aria-label="設定" aria-expanded="false">⚙ 設定</button></div></header><div id="level"></div><div id="board"></div><div class="tools"><button id="undo">↶ 戻す</button><button id="memo">メモ OFF</button></div><div class="nums" id="nums"></div><p id="status" aria-live="polite"></p></main><div id="settingsShade" hidden></div><dialog id="settingsDialog"><div class="settinghead"><h2>設定</h2><button id="closeSettings" aria-label="閉じる">×</button></div><h3>難易度</h3><div class="choices" id="levels"></div><h3>入力方式</h3><div class="choices" id="modes"></div><div id="demo" aria-hidden="true"><svg viewBox="0 0 280 165" width="220"><rect x="104" y="4" width="72" height="72" fill="white" stroke="#64748b"/><rect id="demoCell" x="128" y="28" width="24" height="24" fill="#a9ccef" opacity="0"/><path d="M128 4V76 M152 4V76 M104 28H176 M104 52H176" stroke="#aab5c0"/><g fill="#263342" font-size="14" text-anchor="middle"><text x="116" y="21">3</text><text x="164" y="21">8</text><text x="116" y="45">6</text><text x="164" y="69">2</text></g><text id="demoEntry" x="140" y="45" text-anchor="middle" fill="#2866a4" opacity="0">5</text><g id="demoKeys"/><circle id="demoRipple" cx="140" cy="40" r="0" fill="none" stroke="#3986d1" opacity="0"/><g id="demoPointer"><g transform="scale(.32) translate(-27 -3)"><path d="M19 72 L19 63 Q13 59 9 51 L3 39 Q1 34 5 31 Q9 28 13 33 L21 42 L21 9 Q21 3 27 3 Q33 3 33 9 L33 33 L33 27 Q33 21 39 22 Q44 22 44 28 L44 35 L44 31 Q44 26 49 27 Q54 27 54 33 L54 39 Q59 34 62 40 L62 51 Q62 61 54 66 L54 72 Z M19 72 H54 V78 H19 Z" fill="white" stroke="#343b45" stroke-width="2.5" stroke-linejoin="round"/></g></g></svg><div id="demoText"></div></div><div class="actions"><button id="cancel">キャンセル</button><button class="primary" id="apply">確定</button></div><p id="appVersion"></p></dialog><dialog id="confirmDialog"><h2 id="confirmTitle"></h2><p id="confirmText"></p><div class="actions"><button id="no">いいえ</button><button class="primary" id="yes">はい</button></div></dialog><dialog id="win"><h2>クリア！</h2><p>おめでとうございます。</p><div class="actions"><button id="closeWin">閉じる</button><button class="primary" id="next">次の問題</button></div></dialog><script src="game.js"></script></html>
+#appVersion{text-align:center;font-size:11px;color:#627184;margin:12px 0 0}</style><main><header><h1>数独</h1><div class="headerbuttons"><button id="new">新規ゲーム</button><button id="settings" aria-label="設定" aria-expanded="false">⚙ 設定</button></div></header><div id="level"></div><div id="board"></div><div class="tools"><button id="undo">↶ 戻す</button><button id="memo">メモ OFF</button></div><div class="nums" id="nums"></div><p id="status" aria-live="polite"></p></main><div id="settingsShade" hidden></div><dialog id="settingsDialog"><div class="settinghead"><h2>設定</h2><button id="closeSettings" aria-label="閉じる">×</button></div><h3>難易度</h3><div class="choices" id="levels"></div><h3>入力方式</h3><div class="choices" id="modes"></div><div id="demo" aria-hidden="true"><svg viewBox="0 0 280 165" width="220"><rect x="104" y="4" width="72" height="72" fill="white" stroke="#64748b"/><rect id="demoCell" x="128" y="28" width="24" height="24" fill="#a9ccef" opacity="0"/><path d="M128 4V76 M152 4V76 M104 28H176 M104 52H176" stroke="#aab5c0"/><g fill="#263342" font-size="14" text-anchor="middle"><text x="116" y="21">3</text><text x="164" y="21">8</text><text x="116" y="45">6</text><text x="164" y="69">2</text></g><text id="demoEntry" x="140" y="45" text-anchor="middle" fill="#2866a4" opacity="0">5</text><g id="demoKeys"/><circle id="demoRipple" cx="140" cy="40" r="0" fill="none" stroke="#3986d1" opacity="0"/><g id="demoPointer"><g transform="scale(.32) translate(-27 -3)"><path d="M19 72 L19 63 Q13 59 9 51 L3 39 Q1 34 5 31 Q9 28 13 33 L21 42 L21 9 Q21 3 27 3 Q33 3 33 9 L33 33 L33 27 Q33 21 39 22 Q44 22 44 28 L44 35 L44 31 Q44 26 49 27 Q54 27 54 33 L54 39 Q59 34 62 40 L62 51 Q62 61 54 66 L54 72 Z M19 72 H54 V78 H19 Z" fill="white" stroke="#343b45" stroke-width="2.5" stroke-linejoin="round"/></g></g></svg><div id="demoText"></div></div><div class="actions"><button id="cancel">キャンセル</button><button class="primary" id="apply">確定</button></div><p id="appVersion"></p></dialog><dialog id="confirmDialog"><h2 id="confirmTitle"></h2><p id="confirmText"></p><div class="actions"><button id="no">いいえ</button><button class="primary" id="yes">はい</button></div></dialog><dialog id="win"><h2>クリア！</h2><p>おめでとうございます。</p><div class="actions"><button id="closeWin">閉じる</button><button class="primary" id="next">次の問題</button></div></dialog><script>
+const DiveSlots=(()=>{
+// DiveⅡCore 0.2.0. Revision identity is independent of device clocks.
+function stamp(previous, slot='main') {
+  return {slot,versionId:crypto.randomUUID(),parentVersionId:previous?.versionId??null}
+}
+function identityOK(r,slot) {
+  const id=x=>typeof x==='string'&&/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(x)
+  return r.slot===slot && id(r.versionId) && (r.parentVersionId===null||id(r.parentVersionId)) && r.parentVersionId!==r.versionId
+}
+// Compare validated snapshots only. Unknown ancestry must never discard either branch.
+function compareVersions(a,b){
+  if(!a||!b||!identityOK(a,a.slot)||!identityOK(b,a.slot)||a.gameId!==b.gameId||a.schemaVersion!==b.schemaVersion)throw Error('incompatible')
+  if(a.versionId===b.versionId&&JSON.stringify(a)===JSON.stringify(b))return {status:'duplicate',keep:[a]}
+  if(a.parentVersionId===b.versionId&&a.revision===b.revision+1)return {status:'stale',keep:[a]}
+  if(b.parentVersionId===a.versionId&&b.revision===a.revision+1)return {status:'next',keep:[b]}
+  return {status:'conflict',keep:[a,b]}
+}
+
+
+// Adapter for games with multiple string-valued localStorage slots.
+// Keep the original key and migrate on the first successful write.
+function slotStore(gameId,appVersion,validate,notify,getStorage=()=>globalThis.localStorage){
+  const seen=new Map(),format='diveiigame.slot'
+  function attempt(fn){
+    try{return fn()}catch(error){notify(error);throw error}
+  }
+  function read(slot){
+    const raw=getStorage().getItem(slot)
+    let r=null,value=raw
+    if(raw!==null){
+      let parsed
+      try{parsed=JSON.parse(raw)}catch{}
+      if(parsed?.format===format){
+        r=parsed
+        if(r.gameId!==gameId||r.schemaVersion!==1||!identityOK(r,slot)||!Number.isSafeInteger(r.revision)||r.revision<1||!Number.isFinite(Date.parse(r.savedAt)))throw Error('INVALID_RECORD')
+        value=r.payload
+      }
+      if(typeof value!=='string'||!validate(slot,value))throw Error('INVALID_DATA')
+    }
+    seen.set(slot,{raw,r})
+    return value
+  }
+  return {
+    getItem:key=>attempt(()=>read(key)),
+    setItem:(slot,value)=>attempt(()=>{
+      if(!seen.has(slot))read(slot)
+      const {raw,r}=seen.get(slot),storage=getStorage()
+      value=String(value)
+      if(!validate(slot,value))throw Error('INVALID_DATA')
+      if(storage.getItem(slot)!==raw)throw Error('CONFLICT')
+      if(r?.payload===value&&r.appVersion===appVersion)return
+      const next={format,gameId,appVersion,schemaVersion:1,...stamp(r,slot),
+        revision:(r?.revision??0)+1,savedAt:new Date().toISOString(),payload:value}
+      const encoded=JSON.stringify(next)
+      storage.setItem(slot,encoded)
+      if(storage.getItem(slot)!==encoded)throw Error('WRITE_FAILED')
+      seen.set(slot,{raw:encoded,r:next})
+    })
+  }
+}
+
+function warn(error){
+  console.warn('DiveⅡCore',error.message)
+  function show(){
+    if(document.getElementById('core-error'))return
+    const el=document.createElement('div')
+    el.id='core-error'
+    el.setAttribute('role','alert')
+    el.textContent='保存を確認できません。容量や他のタブを確認してください。'
+    el.style.cssText='position:fixed;top:5%;left:5%;width:90%;z-index:2147483647;background:#542220;color:white;padding:8px;pointer-events:none'
+    document.body.append(el)
+  }
+  if(document.body)show()
+  else addEventListener('DOMContentLoaded',show,{once:true})
+}
+return slotStore('sudoku','0.3.1',(key,value)=>{
+ const s=JSON.parse(value),grid=a=>Array.isArray(a)&&a.length===81&&a.every(x=>Number.isInteger(x)&&x>=0&&x<=9)
+ const state=x=>grid(x.a)&&Array.isArray(x.notes)&&x.notes.length===81&&x.notes.every(a=>Array.isArray(a)&&a.every(n=>Number.isInteger(n)&&n>0&&n<10))
+ return grid(s.p)&&state(s)&&['cell','number'].includes(s.mode)&&[0,1,2].includes(s.level)&&Array.isArray(s.history)&&s.history.every(state)
+},warn)
+})()
+</script>
+<script src="game.js"></script></html>
